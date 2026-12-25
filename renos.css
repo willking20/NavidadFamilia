@@ -1,0 +1,18 @@
+#regalos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 18px;align-items:start}
+.regalo{cursor:default;padding:8px 8px 12px}
+.caja{position:relative;aspect-ratio:9/16;overflow:hidden}
+.regalo .caja img{width:100%;height:100%;object-fit:cover}
+.falta{height:100%;display:grid;place-content:center;padding:12px;overflow-wrap:anywhere}
+#regalos .envoltura{transform:none;position:absolute;inset:0;width:100%;margin:0;padding:8px;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--crema);background:linear-gradient(var(--oro),var(--oro)) center/16px 100% no-repeat,linear-gradient(var(--oro),var(--oro)) center/100% 16px no-repeat,repeating-linear-gradient(45deg,#9d1f2f 0 18px,#87182a 18px 36px);transition:transform .9s cubic-bezier(.6,-.2,.3,1),opacity .9s,visibility 0s}
+#regalos .envoltura:active{filter:brightness(1.2)}
+.envoltura strong,.envoltura span:last-child{background:var(--noche);padding:2px 12px;border-radius:20px}
+.mono{font-size:46px;animation:latido 1.4s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.2) rotate(8deg)}}
+#regalos .abierto .envoltura{transform:translateY(-110%) rotate(-18deg) scale(.7);opacity:0;visibility:hidden;transition:transform .9s cubic-bezier(.6,-.2,.3,1),opacity .9s,visibility 0s .9s}
+.abierto .caja img{animation:sorpresa 1s cubic-bezier(.2,1.6,.4,1)}
+@keyframes sorpresa{from{transform:scale(.5) rotate(-6deg);filter:brightness(2.5)}}
+.mensaje{opacity:0;transform:translateY(15px);transition:opacity .8s .4s,transform .8s .4s}
+.abierto .mensaje{opacity:1;transform:none}
+.regalo h3{font-size:25px}
+.regalo p{font-size:14px}
+@media(prefers-reduced-motion:reduce){.envoltura,.mensaje{transform:none!important}}

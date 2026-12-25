@@ -1,0 +1,55 @@
+:root{--noche:#0c2a23;--pino:#143d32;--rojo:#9d1f2f;--oro:#e8c374;--crema:#fbf4e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--noche);color:var(--crema);font:18px/1.6 Fraunces,Georgia,serif;overflow-x:hidden}
+h1,h2{font-weight:500;line-height:1.1;font-size:clamp(36px,7vw,72px)}
+em,.nota{color:var(--oro)}
+.nota{font:600 30px Caveat,cursive}
+header,#final{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:24px;padding:60px 24px}
+header{background:radial-gradient(ellipse at 50% 40%,#205444,var(--noche) 70%)}
+header p,#final p{max-width:620px}
+a,button{font:inherit;display:inline-block;margin:6px;padding:11px 22px;border:1px solid var(--oro);border-radius:40px;background:none;color:var(--crema);text-decoration:none;cursor:pointer;transition:.3s}
+a:active,button:active{background:var(--rojo)}
+a:hover,button:hover{background:var(--rojo);transform:translateY(-3px)}
+.capitulo{overflow-x:clip;max-width:1150px;margin:auto;padding:70px 20px 20px;text-align:center}
+.capitulo>p{color:var(--oro);margin:10px 0 44px}
+.rejilla{columns:3 280px;column-gap:28px}
+.marco{break-inside:avoid;margin-bottom:30px;perspective:1000px}
+.foto{background:var(--crema);color:#33241d;padding:12px 12px 18px;border-radius:4px;box-shadow:0 14px 34px #0007;cursor:zoom-in;opacity:0;transform:translateY(60px) scale(.9);transition:opacity .8s,transform .8s cubic-bezier(.2,1,.3,1),filter .8s;filter:blur(6px)}
+.izquierda .foto{transform:translateX(-70%) rotate(-8deg)}
+.derecha .foto{transform:translateX(70%) rotate(8deg)}
+.zoom .foto{transform:scale(.45)}
+.giro .foto{transform:translateY(80px) rotate(14deg) scale(.7)}
+.voltear .foto{transform:rotateY(80deg) scale(.85)}
+.marco.visible .foto{opacity:1;filter:none;transform:rotate(var(--giro))}
+@media(hover:hover){.marco.visible .foto:hover{transform:scale(1.03);outline:3px solid var(--oro)}}
+.foto:focus-visible{outline:3px solid var(--oro)}
+.titulo{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}
+.titulo.visible{opacity:1;transform:none}
+.foto img{display:block;width:100%;height:auto}
+@media(max-width:620px){.rejilla{columns:auto}.capitulo{padding:50px 22px 10px}}
+.foto h3{font:600 30px/1.2 Caveat,cursive;color:var(--rojo);margin:10px 0 4px}
+.foto p{font-size:16px}
+.luces{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:14px;z-index:5;background:radial-gradient(circle,var(--oro) 4px,#e8c37433 6px,transparent 7px) 0 0/44px 14px;animation:titilar 1.6s ease-in-out infinite alternate}
+@keyframes titilar{to{opacity:.35}}
+#nieve{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.copo{position:absolute;top:-20px;opacity:.7;animation:caer linear infinite}
+@keyframes caer{to{transform:translate(50px,110vh) rotate(360deg)}}
+#final{background:radial-gradient(ellipse at 50% 30%,#6d1622,var(--noche) 70%)}
+#arbol{display:flex;flex-direction:column;align-items:center;font-size:clamp(14px,3.6vw,24px);line-height:1.15}
+#arbol span{display:inline-block;transform:scale(0);transition:transform .6s cubic-bezier(.2,1.8,.4,1) var(--d)}
+#arbol.encendido span{transform:scale(1)}
+#arbol i{font-style:normal;animation:titilar 1s infinite alternate}
+.chispa{position:fixed;left:50%;top:50%;z-index:6;pointer-events:none;animation:volar 1.8s ease-out forwards}
+@keyframes volar{to{transform:translate(var(--x),var(--y)) rotate(360deg) scale(2);opacity:0}}
+dialog{margin:auto;width:min(960px,96vw);max-height:96vh;background:var(--noche);color:var(--crema);border:1px solid var(--oro);border-radius:12px;padding:16px;text-align:center}
+dialog::backdrop{background:#000e}
+dialog img{max-width:100%;height:62vh;object-fit:contain}
+dialog figure{animation:entrar .8s}
+dialog figure.proyectando img{animation:acercar 6s ease-out forwards}
+dialog figure div{overflow:hidden}
+dialog h3{font:600 34px Caveat,cursive;color:var(--oro)}
+@keyframes entrar{from{opacity:0;transform:scale(.94)}}
+@keyframes acercar{to{transform:scale(1.05)}}
+/* Con "reducir movimiento" activado se conserva solo un fundido suave */
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.foto,.titulo{transform:none!important;filter:none!important;transition:opacity 1s!important}#nieve{display:none}}
